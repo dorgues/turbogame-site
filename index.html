@@ -15,8 +15,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icones/icone-180.png">
 <link rel="icon" href="./icones/icone-192.png">
-  <script type="module" crossorigin src="./assets/index-DmU2ADtj.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CLOq6CA9.css">
+  <script type="module" crossorigin src="./assets/index-Cuq2rEOm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C1V6F74a.css">
 </head>
 <body>
 <canvas id="tela" aria-label="Quadra de beach tennis"></canvas>
@@ -32,6 +32,7 @@
     <button class="redondo" id="btPausa" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
     <div id="aviso" aria-live="polite"></div>
     <div id="golpe"></div>
+    <div id="lenta" hidden>Conexão lenta</div>
     <div id="dica"></div>
     <div id="diag" hidden></div>
   </section>
@@ -43,7 +44,7 @@
       <div class="barras" id="rvBarras"></div>
       <div class="seg" id="sgNivel" role="group" aria-label="Dificuldade"></div>
       <div class="seg" id="sgFormato" role="group" aria-label="Duração"></div>
-      <button class="jogar" id="btJogar">Jogar</button>
+      <div class="acao"><button class="jogar" id="btJogar">Jogar</button><button class="jogar dois2" id="btOnline">Jogar online</button></div>
       <div class="rodape"><button id="btControles">Controles</button><button id="btAjustes">Ajustes</button><button id="btSom">Som ligado</button></div>
     </div>
   </section>
@@ -63,9 +64,21 @@
     <div class="dois"><button id="btReiniciar">Recomeçar partida</button><button id="btPControles">Controles</button><button id="btPAjustes">Ajustes</button><button id="btSair">Sair para o início</button></div>
   </div></section>
 
+  <section id="sala" class="painel" hidden><div class="cartao" role="dialog" aria-labelledby="slTit">
+    <h2 id="slTit"></h2>
+    <p id="slCod" class="codigo" hidden></p>
+    <p id="slTxt" class="sub" aria-live="polite"></p>
+    <div id="slForm" hidden><div class="seg" id="slSeg" role="group" aria-label="Duração"></div></div>
+    <div id="slDig" hidden><input id="slIn" class="campoCodigo" maxlength="9" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Código da sala"></div>
+    <div id="slGira" class="gira" hidden><i></i><i></i><i></i></div>
+    <button class="jogar" id="slA"></button>
+    <button class="sec" id="slB"></button><button class="ter" id="slC"></button>
+  </div></section>
+
   <section id="fim" hidden><div class="folha">
     <h2 id="fimTit"></h2><p id="fimParc"></p>
     <table id="fimNum"></table>
+    <p class="sub" id="fimMsg" hidden></p>
     <button class="jogar" id="btDeNovo">Jogar de novo</button>
     <div class="rodape"><button id="btTrocar">Trocar adversário</button><button id="btFAjustes">Ajustes</button></div>
   </div></section>
