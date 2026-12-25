@@ -1,1 +1,85 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#000020"><title>Turbo Games</title><style>html,body{height:100%;margin:0}body{background:#000020;color:#fff;font:600 20px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;text-align:center}img{width:min(62vw,300px)}</style></head><body><img src="logo.svg" alt="Turbo Games"><p>Em breve: Turbo Beach Tennis</p></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Turbo Beach Tennis</title>
+<meta name="description" content="Beach tennis 1 contra 1 no celular. Versão de teste.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000020">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Turbo Beach">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icones/icone-180.png">
+<link rel="icon" href="./icones/icone-192.png">
+  <script type="module" crossorigin src="./assets/index-pdJxHulC.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CLOq6CA9.css">
+</head>
+<body>
+<canvas id="tela" aria-label="Quadra de beach tennis"></canvas>
+<canvas id="dedo" aria-hidden="true"></canvas>
+<div id="ui">
+  <section id="carga"><img src="./marcas/turbo-games-empilhado-branca.webp" alt="Turbo Games" width="150"><div class="barra"><i></i></div><p id="cargaTxt">Preparando a arena</p></section>
+
+  <section id="hud" hidden>
+    <div class="placar" id="placar" role="status">
+      <div class="lin" data-l="1"><b class="saca"></b><span class="nm"></span><span class="sets"></span><span class="gm"></span><span class="pt"></span></div>
+      <div class="lin eu" data-l="0"><b class="saca"></b><span class="nm"></span><span class="sets"></span><span class="gm"></span><span class="pt"></span></div>
+    </div>
+    <button class="redondo" id="btPausa" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    <div id="aviso" aria-live="polite"></div>
+    <div id="golpe"></div>
+    <div id="dica"></div>
+    <div id="diag" hidden></div>
+  </section>
+
+  <section id="menu" hidden>
+    <header><img class="logo" src="./marcas/turbo-games-horizontal-branca.webp" alt="Turbo Games"><h1>Turbo<br>Beach<br>Tennis</h1></header>
+    <div class="folha">
+      <div class="rival"><button class="seta" id="rvAnt" aria-label="Adversário anterior">‹</button><div><strong id="rvNome"></strong><em id="rvEstilo"></em><p id="rvFrase"></p></div><button class="seta" id="rvProx" aria-label="Próximo adversário">›</button></div>
+      <div class="barras" id="rvBarras"></div>
+      <div class="seg" id="sgNivel" role="group" aria-label="Dificuldade"></div>
+      <div class="seg" id="sgFormato" role="group" aria-label="Duração"></div>
+      <button class="jogar" id="btJogar">Jogar</button>
+      <div class="rodape"><button id="btControles">Controles</button><button id="btAjustes">Ajustes</button><button id="btSom">Som ligado</button></div>
+    </div>
+  </section>
+
+  <section id="como" class="painel" hidden><div class="cartao">
+    <h2>Controles</h2>
+    <div class="seg" id="sgEsquema" role="group" aria-label="Tipo de controle"></div>
+    <p id="esqTxt" class="sub"></p>
+    <ul class="gestos" id="gestos"></ul>
+    <p class="nota" id="notaTempo"><i class="anelzinho"></i><span>Solte o dedo quando o anel fechar na bola. Cedo vai para a rede; tarde vai para fora.</span></p>
+    <button class="jogar" id="btComoOk">Entendi</button>
+  </div></section>
+
+  <section id="pausa" class="painel" hidden><div class="cartao">
+    <h2>Pausa</h2>
+    <button class="jogar" id="btVoltar">Continuar</button>
+    <div class="dois"><button id="btReiniciar">Recomeçar partida</button><button id="btPControles">Controles</button><button id="btPAjustes">Ajustes</button><button id="btSair">Sair para o início</button></div>
+  </div></section>
+
+  <section id="fim" hidden><div class="folha">
+    <h2 id="fimTit"></h2><p id="fimParc"></p>
+    <table id="fimNum"></table>
+    <button class="jogar" id="btDeNovo">Jogar de novo</button>
+    <div class="rodape"><button id="btTrocar">Trocar adversário</button><button id="btFAjustes">Ajustes</button></div>
+  </div></section>
+
+  <section id="ajustes" hidden>
+    <div class="topo"><h2>Ajustes de jogo</h2><button class="redondo" id="btFecha" aria-label="Fechar ajustes"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="rolagem">
+      <div class="presets" id="presets"></div>
+      <div id="campos"></div>
+      <div class="acoes"><button id="btPadrao">Voltar tudo ao padrão</button><button id="btCopiar">Copiar ajustes</button><button id="btColar">Colar ajustes</button><button id="btDiag">Mostrar medições</button></div>
+      <p class="sub" id="ajMsg">As mudanças valem na hora e ficam salvas neste aparelho.</p>
+    </div>
+  </section>
+</div>
+<noscript>O jogo precisa de JavaScript ligado.</noscript>
+</body>
+</html>
