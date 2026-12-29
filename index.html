@@ -15,8 +15,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icones/icone-180.png">
 <link rel="icon" href="./icones/icone-192.png">
-  <script type="module" crossorigin src="./assets/index-DTpItFPQ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C1V6F74a.css">
+  <script type="module" crossorigin src="./assets/index-BHmkk9rO.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CVvoECw3.css">
 </head>
 <body>
 <canvas id="tela" aria-label="Quadra de beach tennis"></canvas>
@@ -28,6 +28,12 @@
     <div class="placar" id="placar" role="status">
       <div class="lin" data-l="1"><b class="saca"></b><span class="nm"></span><span class="sets"></span><span class="gm"></span><span class="pt"></span></div>
       <div class="lin eu" data-l="0"><b class="saca"></b><span class="nm"></span><span class="sets"></span><span class="gm"></span><span class="pt"></span></div>
+    </div>
+    <div id="licao" hidden>
+      <div class="liTopo"><span id="liPasso"></span><span id="liBolas" aria-hidden="true"></span></div>
+      <strong id="liNome"></strong><p id="liOque"></p>
+      <div class="liComo"><span id="liIcone" aria-hidden="true"></span><span id="liGesto"></span></div>
+      <button id="btPular">Pular</button>
     </div>
     <button class="redondo" id="btPausa" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
     <div id="aviso" aria-live="polite"></div>
@@ -45,7 +51,8 @@
       <div class="seg" id="sgNivel" role="group" aria-label="Dificuldade"></div>
       <div class="seg" id="sgFormato" role="group" aria-label="Duração"></div>
       <div class="acao"><button class="jogar" id="btJogar">Jogar</button><button class="jogar dois2" id="btOnline">Jogar online</button></div>
-      <div class="rodape"><button id="btControles">Controles</button><button id="btAjustes">Ajustes</button><button id="btSom">Som e música</button></div>
+      <div class="rodape"><button id="btTreino">Treino</button><button id="btControles">Controles</button><button id="btAjustes">Ajustes</button><button id="btSom">Som e música</button></div>
+      <a class="priv" id="lkPriv" href="./privacidade.html" hidden>Privacidade</a>
     </div>
   </section>
 
