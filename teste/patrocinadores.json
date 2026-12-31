@@ -1,0 +1,19 @@
+{
+  "_ajuda": "Troque aqui logos, placas e telão sem mexer no código. 'imagem' é um arquivo da pasta marcas/. 'fundo' é a cor da placa. 'margem' (0 a 0.45) é o respiro em volta do logo. O logo nunca é esticado. Placa sem 'imagem' mostra só 'texto'.",
+  "marcas": {
+    "turbo-games": { "nome": "Turbo Games", "escuro": { "imagem": "turbo-games-horizontal-branca.webp", "fundo": "#000020" }, "claro": { "imagem": "turbo-games-horizontal-escura.webp", "fundo": "#ffffff" }, "empilhado": { "imagem": "turbo-games-empilhado-branca.webp", "fundo": "#000020" }, "simbolo": { "imagem": "turbo-games-simbolo.webp", "fundo": "#000020" } },
+    "lucro-turbo": { "nome": "Lucro Turbo", "escuro": { "imagem": "lucro-turbo-escuro.webp", "fundo": "#0a0714" }, "claro": { "imagem": "lucro-turbo-claro.webp", "fundo": "#ffffff" } },
+    "red-horse": { "nome": "Red Horse", "claro": { "imagem": "red-horse-horizontal.webp", "fundo": "#ffffff" }, "nome-so": { "imagem": "red-horse-nome.webp", "fundo": "#ffffff" }, "vertical": { "imagem": "red-horse-vertical.webp", "fundo": "#ffffff" } },
+    "livre": { "nome": "Espaço comercial livre", "escuro": { "texto": "SUA MARCA AQUI", "fundo": "#101436" } }
+  },
+  "arena": {
+    "placasFundo": ["lucro-turbo/escuro", "turbo-games/escuro", "red-horse/claro"],
+    "placasEsquerda": ["red-horse/claro", "turbo-games/escuro", "lucro-turbo/claro", "turbo-games/escuro"],
+    "placasDireita": ["turbo-games/escuro", "lucro-turbo/claro", "red-horse/claro", "turbo-games/escuro"],
+    "telao": ["turbo-games/escuro", "lucro-turbo/escuro"],
+    "tenda": { "arte": "red-horse/vertical", "faixa": "red-horse/nome-so", "corLona": "#c8102e" },
+    "geladeira": "red-horse/vertical",
+    "bandeiras": ["turbo-games/empilhado", "red-horse/vertical"],
+    "raquete": "turbo-games/simbolo"
+  }
+}
