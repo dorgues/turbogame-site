@@ -1,5 +1,5 @@
 // Versão de teste em /teste/. Só mexe nos próprios caches (tbt-teste-…): os da versão oficial, na raiz do mesmo endereço, ficam como estão.
-const C = 'tbt-teste-781d27c8', ESCOPO = new URL('./', self.location.href).pathname;
+const C = 'tbt-teste-5f28e32e', ESCOPO = new URL('./', self.location.href).pathname;
 // Na primeira visita quem responde é o trabalhador da raiz, que guarda cópias da página de teste no cache dele: tira só essas.
 async function limpaRaiz() { if (!(await caches.has('tbt-1'))) return; const c = await caches.open('tbt-1'); for (const r of await c.keys()) if (new URL(r.url).pathname.startsWith(ESCOPO)) await c.delete(r); }
 self.addEventListener('install', () => self.skipWaiting());
